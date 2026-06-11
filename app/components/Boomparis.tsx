@@ -192,7 +192,7 @@ export default function Boomparis() {
 
           <div className="text-container">
             <div className="sliding-text">
-              PLAY THE 2025 FILM
+              HEAR THE PRANCING HORSE
             </div>
           </div>
         </div>
