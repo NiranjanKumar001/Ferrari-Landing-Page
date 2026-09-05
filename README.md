@@ -48,7 +48,7 @@ The page is a single route (`/`) with no additional routes or pages.
 | TypeScript | ^5 | Type safety |
 | @tailwindcss/postcss | ^4 | PostCSS plugin for Tailwind v4 |
 
-**IMPORTANT — Tailwind v4 Usage:** Tailwind CSS v4 is used only for its base reset via `@import "tailwindcss"` in `globals.css`. Most actual styling is done through a **dedicated custom CSS file** (`Boomparis.css`) — not Tailwind utility classes.
+**IMPORTANT — Tailwind v4 Usage:** Tailwind CSS v4 is used only for its base reset via `@import "tailwindcss"` in `globals.css`. Most actual styling is done through a **dedicated custom CSS file** (`FerrariHero.css`) — not Tailwind utility classes.
 
 ---
 
@@ -60,11 +60,11 @@ Create the following exact file structure:
 project-root/
 ├── app/
 │   ├── components/
-│   │   ├── Boomparis.tsx       ← Main page component with all GSAP logic
-│   │   └── Boomparis.css       ← All custom component styles
+│   │   ├── FerrariHero.tsx       ← Main page component with all GSAP logic
+│   │   └── FerrariHero.css       ← All custom component styles
 │   ├── globals.css             ← Tailwind v4 import + CSS variables
 │   ├── layout.tsx              ← Root layout, fonts, metadata
-│   └── page.tsx                ← Entry point, renders <Boomparis />
+│   └── page.tsx                ← Entry point, renders <FerrariHero />
 ├── public/
 │   ├── fonts/
 │   │   └── SaansTRIAL-Regular.woff    ← Custom premium font (see Assets section)
@@ -330,7 +330,7 @@ The following elements use `clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%)` 
 
 # COMPONENT ARCHITECTURE
 
-The entire page is ONE component: `<Boomparis>` (a Next.js 'use client' component).
+The entire page is ONE component: `<FerrariHero>` (a Next.js 'use client' component).
 
 DOM tree:
 ```
@@ -555,7 +555,7 @@ return () => { tl.kill(); };
 ## Font
 - **Filename:** `SaansTRIAL-Regular.woff`
 - **Location:** `/public/fonts/SaansTRIAL-Regular.woff`
-- **@font-face declaration:** in `Boomparis.css`
+- **@font-face declaration:** in `FerrariHero.css`
 - **Fallback if unavailable:** Use Google Fonts `Inter` (weights 400, 900). Apply `letter-spacing: -0.075rem` to approximate the condensed feel.
 
 ## Video
@@ -670,14 +670,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
 ## `app/page.tsx`
 ```typescript
-import Boomparis from './components/Boomparis';
+import FerrariHero from './components/FerrariHero';
 
 export default function Home() {
-  return <Boomparis />;
+  return <FerrariHero />;
 }
 ```
 
-## `app/components/Boomparis.css`
+## `app/components/FerrariHero.css`
 ```css
 * {
   margin: 0;
@@ -950,18 +950,18 @@ footer p:hover {
 }
 ```
 
-## `app/components/Boomparis.tsx`
+## `app/components/FerrariHero.tsx`
 ```typescript
 'use client';
 
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { CustomEase } from 'gsap/CustomEase';
-import './Boomparis.css';
+import './FerrariHero.css';
 
 gsap.registerPlugin(CustomEase);
 
-export default function Boomparis() {
+export default function FerrariHero() {
   const counterRef = useRef<HTMLSpanElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const videoContainerRef = useRef<HTMLDivElement>(null);
@@ -1228,7 +1228,7 @@ export default function Boomparis() {
 - Do NOT remove coordinate drift
 - Do NOT invent new footer links
 - Do NOT use the Pages Router — use App Router only
-- Do NOT remove the `'use client'` directive from Boomparis.tsx
+- Do NOT remove the `'use client'` directive from FerrariHero.tsx
 
 ---
 
